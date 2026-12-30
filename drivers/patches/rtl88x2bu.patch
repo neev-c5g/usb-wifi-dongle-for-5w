@@ -1,0 +1,24 @@
+--- a/os_dep/linux/usb_intf.c
++++ b/os_dep/linux/usb_intf.c
+@@ -1429,6 +1429,10 @@
+ 
+ 	rtw_dev_unload(padapter);
+ 
++	/* the URBs are stopped: let the tasklets they scheduled end before the adapter is freed */
++	tasklet_kill(&padapter->recvpriv.recv_tasklet);
++	tasklet_kill(&padapter->xmitpriv.xmit_tasklet);
++
+ 	RTW_INFO("+r871xu_dev_remove, hw_init_completed=%d\n", rtw_get_hw_init_completed(padapter));
+ 
+ #ifdef CONFIG_BT_COEXIST
+@@ -1566,6 +1570,10 @@
+ 
+ 	dvobj->processing_dev_remove = _TRUE;
+ 
++	/* unplugged: the first failed request ends the I/O, no further tries */
++	if (interface_to_usbdev(pusb_intf)->state == USB_STATE_NOTATTACHED)
++		ATOMIC_SET(&dvobj->continual_io_error, MAX_CONTINUAL_IO_ERR + 1);
++
+ 	/* TODO: use rtw_os_ndevs_deinit instead at the first stage of driver's dev deinit function */
+ 	rtw_os_ndevs_unregister(dvobj);
+ 

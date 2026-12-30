@@ -1,0 +1,35 @@
+--- a/os_dep/osdep_service_linux.c
++++ b/os_dep/osdep_service_linux.c
+@@ -883,7 +883,7 @@
+ void rtw_warn_on(bool condition){
+ 	if(condition){
+ 		WARN_ON(condition);
+-		ATOMIC_INC((ATOMIC_T *)&rtw_warn_on_cnt);
++		rtw_warn_on_cnt++;
+ 	}
+ }
+ 
+--- a/include/osdep_service_linux.h
++++ b/include/osdep_service_linux.h
+@@ -56,6 +56,11 @@
+ #include <linux/list.h>
+ #include <linux/vmalloc.h>
+ 
++#if (LINUX_VERSION_CODE < KERNEL_VERSION(4, 3, 0))
++#include <linux/string.h>
++#define strscpy strlcpy
++#endif
++
+ #if (LINUX_VERSION_CODE >= KERNEL_VERSION(6, 15, 0))
+ #define del_timer_sync timer_delete_sync
+ #endif
+--- a/os_dep/linux/usb_intf.c
++++ b/os_dep/linux/usb_intf.c
+@@ -173,6 +173,7 @@
+ #ifdef CONFIG_RTL8851B
+ 	/*=== Realtek demoboard ===*/
+ 	{USB_DEVICE_AND_INTERFACE_INFO(USB_VENDER_ID_REALTEK, 0xB851, 0xff, 0xff, 0xff), .driver_info = RTL8851B},
++	{USB_DEVICE_AND_INTERFACE_INFO(USB_VENDER_ID_REALTEK, 0xB831, 0xff, 0xff, 0xff), .driver_info = RTL8851B},
+ 
+ 	/*=== TP Link TX10UB AX900 ===*/
+ 	{USB_DEVICE_AND_INTERFACE_INFO(USB_VENDOR_ID_TPLINK, 0x010B, 0xff, 0xff, 0xff), .driver_info = RTL8851B},

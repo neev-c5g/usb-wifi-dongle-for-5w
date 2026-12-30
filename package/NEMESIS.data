@@ -1,0 +1,29 @@
+[nemesis]
+version=1.1
+id=blackr.wifi.dongle
+name=USB Wi-Fi 동글 드라이버
+type=service,application
+package-version=0.1.14
+short-desc="USB Wi-Fi dongle as wlan0 for wireless CarPlay/AA"
+detailed-desc="꽂힌 USB Wi-Fi 동글에 맞는 드라이버를 올립니다.
+지원: RTL8812BU/8822BU, RTL8812AU, RTL8831BU/8851BU
+AP는 이 패키지가 직접 띄웁니다. 시동을 끄고 P단에서 문을 열면 AP를 끄고, 다시 켜면 되살립니다.
+설치하거나 지운 뒤에는 재부팅하세요.
+제작: neev-c5g / 드라이버: Realtek (GPL-2.0)"
+os="*.KOR.*"
+models="*_kr"
+depends="!korea.projection,!usbwifi.hotspot,!neev.dongle.projection"
+preinstall=scripts/preinstall.sh
+preuninstall=scripts/preun.sh
+
+[app.0]
+kind=sh
+path=bin/diag.sh
+uid=root
+
+[service.0]
+name=dongle
+kind=sh
+path=svc/dongle.sh
+uid=root
+mode=restart

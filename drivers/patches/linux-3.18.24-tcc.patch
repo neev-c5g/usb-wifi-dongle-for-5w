@@ -1,0 +1,23 @@
+--- a/arch/arm/Kconfig
++++ b/arch/arm/Kconfig
+@@ -304,6 +304,20 @@
+ 	prompt "ARM system type"
+ 	default ARCH_VERSATILE if !MMU
+ 	default ARCH_MULTIPLATFORM if MMU
++
++config ARCH_TCC
++	bool "Telechips"
++	select ARCH_REQUIRE_GPIOLIB
++	select ARCH_HAVE_CUSTOM_GPIO_H
++	select CLKDEV_LOOKUP
++	select COMMON_CLK
++	select GENERIC_CLOCKEVENTS
++	select NEED_MACH_IO_H
++	select USE_OF
++	select CPU_V7
++	select HAVE_SMP
++	select MIGHT_HAVE_CACHE_L2X0
++	select ARM_GIC
+ 
+ config ARCH_MULTIPLATFORM
+ 	bool "Allow multiple platforms to be selected"
